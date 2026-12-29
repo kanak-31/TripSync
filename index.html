@@ -1,58 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tripsync - Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripSync: Your plans</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body class="dashboard-body">
-    <div class="responsive-shell">
-        <header class="dashboard-header">
-            <h1 class="logo">TripSync</h1>
-            <div class="avatar" id="user-avatar">T</div>
-        </header>
-
-        <main class="dashboard-main">
-            <section class="greeting-section">
-                <p class="greeting"> Hey, Tanya 👋 </p>
-                <p class="subtext">What's the plan?</p>
-            </section>
-            <section class="plans-section">
-                <h2>Your Plans</h2>
-                <div class="plans-grid">
-
-                </div>
-            </section>
-        </main>
-
-        <nav>
-            <ul class="nav-list">
-                <li class="active home"><a href="index.html">🏠 <span>Home</span> </a></li>
-                <li class="profile"><a href="#">👤 <span>Profile</span> </a></li>
-                <li class="ai"><a href="#"> ✨ <span>Ai</span></a></li>
-            </ul>
-        </nav>
-
-        <div class="fab-container">
-            <button class="fab" id="btn-new-plan">+ </button>
-        </div>
-
-        <div class="overlay hidden">
-            <form class="new-card">
-                <label for="event-name">Enter event name</label>
-                <input type="text" name="event-name" id="event-name" placeholder="Enter event name" required>
-                <label for="date">Enter date</label>
-                <input type="date" name="date" id="date" placeholder="DD/MM/YYYY" required>
-                <label for="member">Enter Member's count</label>
-                <input type="number" name="member" id="member" placeholder="member" required>
-                <label for="category">Event Category</label>
-                <input type="text" name="category" id="category" placeholder="dinner , dayout, trip">
-                <button type="submit">Submit</button>
-            </form>
-        </div>
-
-    </div>
-</body>
+<body data-page="index">
+<div class="shell">
+<header class="top"><h1 id="greet"></h1><p>What are we planning next?</p></header>
+<main><div id="stats" class="stats"></div><h2>Your plans</h2><div id="plans" class="list"></div></main>
+<button class="fab" id="add" aria-label="New plan">+</button>
+<dialog id="modal"><form id="new" method="dialog" class="stack">
+<h2>New plan</h2>
+<label>Plan name<input name="name" required></label>
+<label>Destination<input name="place"></label>
+<label>Date<input type="date" name="date" required></label>
+<label>Friends (comma separated)<input name="members" placeholder="Riya, Anshi" required></label>
+<label>Category<select name="category"><option>Trip</option><option>Day out</option><option>Dinner</option><option>Movie night</option></select></label>
+<button class="btn">Create plan</button><button class="link" value="cancel" formnovalidate>Cancel</button>
+</form></dialog>
+<nav class="nav"><a href="index.html">Home</a><a href="ai.html">AI</a><button id="profile">Profile</button></nav>
+</div>
+<script src="js/common.js"></script>
 <script src="js/index.js"></script>
+</body>
 </html>

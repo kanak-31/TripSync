@@ -1,89 +1,43 @@
-const fabButton = document.querySelector('#btn-new-plan');
-const overlay = document.querySelector('.overlay');
-const newCard = document.querySelector('.new-card');
-const plansGrid = document.querySelector('.plans-grid');
-const newEvent = document.querySelector('#event-name');
-const date = document.querySelector('#date');
-const member = document.querySelector('#member');
-const eventBadge = document.querySelector('#category')
-
-const createCardElement = function(cardData){
-    const mainDiv = document.createElement('div');
-    mainDiv.classList.add('card');
-
-    const divBanner = document.createElement('div');
-    divBanner.classList.add('card-banner');
-
-    mainDiv.appendChild(divBanner);
-
-    const infoDiv = document.createElement('div');
-    infoDiv.classList.add('card-info');
-
-    mainDiv.appendChild(infoDiv);
-
-    const h3 = document.createElement('h3');
-    h3.classList.add('event-name');
-    h3.textContent = cardData.eventName;
-
-    infoDiv.appendChild(h3);
-
-    const dateOfEvent = document.createElement('p');
-    dateOfEvent.classList.add('event-date');
-    dateOfEvent.textContent = cardData.eventDate;
-
-    infoDiv.appendChild(dateOfEvent);
-
-    const numberOfMember = document.createElement('p');
-    numberOfMember.classList.add('group-members');
-    numberOfMember.textContent = `${cardData.memberCount} Members`;
-
-    infoDiv.appendChild(numberOfMember);
-
-    const badgeSpan = document.createElement('span');
-    badgeSpan.classList.add('event-badge');
-    badgeSpan.textContent = cardData.badge;
-
-    infoDiv.appendChild(badgeSpan);
-
-    return mainDiv;
+const plans = load('plans', []);
+$('#greet').textContent = `Hey, ${user?.name} 👋`;
+const ICONS = { 'Trip': '🏔️', 'Day out': '🌳', 'Dinner': '🍽️', 'Movie night': '🎬' };
+// Compare calendar dates in local time
+function countdown(date) {
+  const days = Math.round((new Date(`${date}T00:00`) - new Date().setHours(0, 0, 0, 0)) / 86400000);
+  if (days < 0) return 'Completed';
+  return days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`;
 }
-
-fabButton.addEventListener('click', function(){
-    overlay.classList.remove('hidden');
-})
-
-newCard.addEventListener('submit', function(e){
-    e.preventDefault();
-    const eventName = newEvent.value;
-    const eventDate = date.value;
-    const memberCount = member.value;
-    const badge = eventBadge.value;
-
-    const cardData = {
-         eventName: eventName, 
-         eventDate: eventDate, 
-         memberCount: memberCount, 
-         badge: badge 
-    }
-
-    const newCardElement = createCardElement(cardData);
-
-    let savedCards = JSON.parse(localStorage.getItem('cards')) || [ ];
-
-    savedCards.push(cardData);
-
-    plansGrid.appendChild(newCardElement);
-
-    overlay.classList.add('hidden');
-
-    localStorage.setItem('cards',JSON.stringify(savedCards));
-
-    newCard.reset();
-})
-
-let allSaveCards = JSON.parse(localStorage.getItem('cards')) || [ ];
-
-for(const item of allSaveCards){
-    const newCardElement = createCardElement(item);
-    plansGrid.appendChild(newCardElement);
+function renderStats() {
+  const upcoming = plans.filter((p) => countdown(p.date) !== 'Completed').length;
+  const friends = new Set(plans.flatMap((p) => p.members).filter((m) => m !== user.name)).size;
+  $('#stats').replaceChildren(...[['Plans', plans.length], ['Upcoming', upcoming], ['Friends', friends]].map(([label, value]) => {
+    const box = el('div', '', 'stat');
+    box.append(el('b', value), el('span', label));
+    return box;
+  }));
 }
+function render() {
+  renderStats();
+  $('#plans').replaceChildren(...plans.map((p) => {
+    const card = el('a', '', 'ticket');
+    card.href = `trip.html?id=${p.id}`;
+    card.append(el('div', ICONS[p.category], 'icon'), el('span', countdown(p.date), 'when'), el('h3', p.name), el('p', `${p.date} · ${p.members.length} members`), el('span', p.category, 'badge'));
+    return card;
+  }));
+  if (!plans.length) $('#plans').append(el('p', 'No plans yet. Tap + to create your first one.'));
+}
+$('#add').onclick = () => $('#modal').showModal();
+$('#new').onsubmit = (e) => {
+  if (e.submitter.value === 'cancel') return;
+  const data = Object.fromEntries(new FormData(e.target));
+  const friends = data.members.split(',').map((n) => n.trim()).filter(Boolean);
+  plans.push({
+    ...data, id: Date.now(), members: [...new Set([user.name, ...friends])],
+    code: Math.random().toString(36).slice(2, 8).toUpperCase(),
+    messages: [], expenses: [], items: []
+  });
+  save('plans', plans);
+  e.target.reset();
+  render();
+};
+render();

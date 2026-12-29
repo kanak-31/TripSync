@@ -1,51 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TripSync — Login</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripSync: Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <div class="responsive-shell">
-        <header class="login-header">
-            <h1>TripSync</h1>
-            <div class="tripsync-logo">TS</div>
-        </header>
-        <main class="login-main">
-            <div class="main-box">
-                <div class="toggle-button">
-                    <button class="active" id="btn-login-toggle">Login</button>
-                    <button id="btn-signup-toggle">Sign Up</button>
-                </div>
-
-                <form id="login-form">
-                    <h2>Welcome Back</h2>
-                    <label for="email">Email</label>
-                    <input type="email" placeholder="Enter Your email" name="email" id="email" required>
-                    <label for="password">Password</label>
-                    <input type="password" placeholder="Enter Your Password" name="password" id="password" required>
-                    <button id="btn-login">Login</button>
-                    <div class="forgotPassword">
-                        <a href="#">Forgot Password?</a>
-                    </div>
-                </form>
-                
-                <form id="signup-form" style="display: none;">
-                    <h2>Create Account</h2>
-                    <label for="fullname">Full Name</label>
-                    <input type="text"  placeholder="Enter Your name" name="fullname" id="fullname" required>
-                    <label for="signupemail">Email</label>
-                    <input type="email"  placeholder="Enter Your email" name="signupemail" id="signupemail" required>
-                    <label for="signuppassword">Password</label>
-                    <input type="password"  placeholder="Enter Your password" name="signuppassword" id="signuppassword" required>
-                    <label for="confirm_password">Confirm Password</label>
-                    <input type="password" placeholder="Confirm Password" name="confirm_password" id="confirm_password" required>
-                    <button id="btn-signup">Sign Up</button>
-                </form>
-            </div>
-        </main>
-    </div>
-</body>
+<body data-page="login">
+<div class="shell">
+<header class="top"><h1>TripSync</h1><p>Plan together. Split fairly. Show up.</p></header>
+<main>
+<div class="tabs"><button class="active" data-mode="login">Log in</button><button data-mode="signup">Sign up</button></div>
+<form id="auth" class="panel">
+<label class="signup" hidden>Name<input name="name"></label>
+<label>Email<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" minlength="6" required></label>
+<label class="signup" hidden>Confirm password<input type="password" name="confirm"></label>
+<p class="error" role="alert"></p>
+<button class="btn">Log in</button>
+</form>
+</main>
+</div>
+<script src="js/common.js"></script>
 <script src="js/login.js"></script>
+</body>
 </html>
